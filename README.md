@@ -62,4 +62,4 @@ Rscript --vanilla strategy/run-fixed.R
 Rscript --vanilla strategy/run-fixed.R verify
 ~~~
 
-The extended input and earlier presentation assets remain in the archive. The public entry point uses the fixed 2025-05-30 sample.
+The public entry point uses the fixed 2025-05-30 sample.
