@@ -10,19 +10,18 @@ source("strategy/fixed/backtest.R", encoding = "UTF-8")
 if (!requireNamespace("ggplot2", quietly = TRUE)) stop("ggplot2 is required.")
 if (!requireNamespace("scales", quietly = TRUE)) stop("scales is required.")
 if (!requireNamespace("ragg", quietly = TRUE)) stop("ragg is required.")
-if (!requireNamespace("svglite", quietly = TRUE)) stop("svglite is required.")
 
 library(ggplot2)
 library(scales)
 
-demo_dir <- "strategy/fixed/overlay-demo"
-figure_dir <- file.path(demo_dir, "figures")
+report_dir <- "strategy/fixed/overlay"
+figure_dir <- file.path(report_dir, "figures")
 dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
 
 fixed <- fixed_setup()
 bars <- fixed$bars
 rows <- fixed$rows
-position <- read.csv("strategy/fixed/results/tchr_ml_overlay_daily.csv",
+position <- read.csv("strategy/fixed/results/ml_overlay_daily.csv",
                      stringsAsFactors = FALSE)
 position$tchr_position <- as.logical(position$tchr_position)
 position$ml_overlay_position <- as.logical(position$ml_overlay_position)
@@ -76,8 +75,8 @@ equity_plot <- ggplot(series, aes(date, value, color = series, linetype = series
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
         strip.text = element_text(face = "bold"), plot.title = element_text(face = "bold"))
 
-folds <- read.csv("strategy/fixed/results/tchr_ml_overlay_folds.csv", stringsAsFactors = FALSE)
-predictions <- read.csv("strategy/fixed/results/tchr_ml_overlay_predictions.csv",
+folds <- read.csv("strategy/fixed/results/ml_overlay_folds.csv", stringsAsFactors = FALSE)
+predictions <- read.csv("strategy/fixed/results/ml_overlay_predictions.csv",
                         stringsAsFactors = FALSE)
 fold_summary <- aggregate(
   trade_net ~ fold + selected, predictions, mean
@@ -176,24 +175,22 @@ active_plot <- ggplot(metric_map, aes(y = y, color = metric_label)) +
 save_plot <- function(plot, name, width, height) {
   ggsave(file.path(figure_dir, paste0(name, ".png")), plot,
          device = ragg::agg_png, width = width, height = height, dpi = 170, bg = "white")
-  ggsave(file.path(figure_dir, paste0(name, ".svg")), plot,
-         device = svglite::svglite, width = width, height = height, bg = "white")
 }
 save_plot(equity_plot, "01-overlay-equity-drawdown", 10.5, 7.2)
 save_plot(fold_plot, "02-fold-trade-uplift", 10.5, 5.6)
 save_plot(matched_plot, "03-bootstrap-matched-active", 10.5, 7.0)
 save_plot(active_plot, "04-bootstrap-active", 10.5, 5.8)
 
-summary <- read.csv("ml/results/tchr_integration/final/unified_closure_summary.csv", stringsAsFactors = FALSE)
+summary <- read.csv("ml/results/unified_closure_summary.csv", stringsAsFactors = FALSE)
 format_pct <- function(x) sprintf("%.2f%%", 100 * x)
 format_bp <- function(x) sprintf("%.2f bp", x)
 html <- c(
   "<!doctype html>",
   "<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
-  "<title>TCHR ML Overlay Local Preview</title>",
+  "<title>TCHR ML Overlay Report</title>",
   "<style>body{margin:0;background:#f3f6f8;color:#163047;font:15px/1.55 Arial,sans-serif}.wrap{max-width:1120px;margin:0 auto;padding:42px 26px 64px}.hero{background:#102a43;color:#fff;padding:32px;border-radius:18px}.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#d6e4ef}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.card{background:#fff;border:1px solid #d7e2ea;border-radius:14px;padding:18px}.label{color:#60798d;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.value{font-size:25px;font-weight:700;margin-top:4px}.figure{background:#fff;border:1px solid #d7e2ea;border-radius:14px;padding:16px;margin-top:18px}.figure img{display:block;width:100%;height:auto}.figure h2{font-size:18px;margin:0 0 12px}.note{color:#526b7d;font-size:13px}.footer{margin-top:24px;color:#60798d;font-size:13px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:24px 14px}.hero h1{font-size:24px}}</style></head><body>",
   "<main class='wrap'>",
-  "<section class='hero'><h1>TCHR · Frozen XGBoost Overlay</h1><p>Local preview of the integrated walk-forward and four-process Bootstrap validation.</p></section>",
+  "<section class='hero'><h1>TCHR · Frozen XGBoost Overlay</h1><p>Visual summary of the integrated walk-forward and four-process Bootstrap validation.</p></section>",
   sprintf("<section class='grid'><div class='card'><div class='label'>Trade uplift</div><div class='value'>%s</div><div class='note'>mean across 7 folds</div></div><div class='card'><div class='label'>Bootstrap matched p</div><div class='value'>%.3f–%.3f</div><div class='note'>four processes</div></div><div class='card'><div class='label'>Overlay compound</div><div class='value'>%s</div><div class='note'>covered interval</div></div><div class='card'><div class='label'>Max drawdown</div><div class='value'>%s</div><div class='note'>covered interval</div></div></section>",
           format_bp(summary$transfer_mean_trade_uplift_bp), summary$matched_active_min_p,
           summary$matched_active_max_p, format_pct(summary$overlay_compound),
@@ -202,8 +199,8 @@ html <- c(
   "<section class='figure'><h2>Time-fold trade uplift</h2><img src='figures/02-fold-trade-uplift.png' alt='Realized TCHR trade uplift by time fold'></section>",
   "<section class='figure'><h2>Four Bootstrap distributions</h2><img src='figures/03-bootstrap-matched-active.png' alt='Four Bootstrap simulated distributions for equal-exposure active return'></section>",
   "<section class='figure'><h2>Bootstrap metric comparison</h2><img src='figures/04-bootstrap-active.png' alt='Bootstrap intervals for absolute active, equal-exposure active, and overlay increment'></section>",
-  "<p class='footer'>The local preview is generated from the fixed 2001-03-01 to 2025-05-30 sample. It is not connected to GitHub.</p>",
+  "<p class='footer'>Fixed-sample validation summary of the TCHR overlay and Bootstrap results.</p>",
   "</main></body></html>"
 )
-writeLines(html, file.path(demo_dir, "index.html"), useBytes = TRUE)
-cat("Generated local demo at ", normalizePath(file.path(demo_dir, "index.html")), "\n", sep = "")
+writeLines(html, file.path(report_dir, "index.html"), useBytes = TRUE)
+cat("Generated report at ", normalizePath(file.path(report_dir, "index.html")), "\n", sep = "")

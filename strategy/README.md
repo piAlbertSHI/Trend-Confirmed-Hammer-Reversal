@@ -1,6 +1,6 @@
 # Trend-Confirmed Hammer Reversal (TCHR)
 
-[English research report](report.html) · [Chinese report](report.html)
+[Research report](report.html) · [ML overlay visual report](fixed/overlay/index.html)
 
 I developed TCHR as the main strategy in this study. It combines a 100-day moving-average trend buffer, a hammer-line setup, close confirmation, and next-session execution. The fixed sample runs from 2001-03-01 to 2025-05-30 and contains 5,973 sessions.
 
@@ -20,6 +20,11 @@ The same window also supports a circular block max-t correction across 51 candid
 ~~~sh
 Rscript --vanilla strategy/run-fixed.R
 Rscript --vanilla strategy/run-fixed.R verify
+Rscript --vanilla strategy/run-ml-overlay.R
+Rscript --vanilla strategy/audit-ml-overlay.R
+Rscript --vanilla strategy/run-ml-bootstrap.R --paths=500
+Rscript --vanilla strategy/audit-ml-bootstrap.R
+Rscript --vanilla strategy/make-overlay-report.R
 ~~~
 
 - [Fixed protocol](fixed/protocol.md)
@@ -31,4 +36,5 @@ Rscript --vanilla strategy/run-fixed.R verify
 - [Candidate-family max-t correction](fixed/results/simultaneous_rule_test.csv)
 - [Model coefficients and diagnostics](fixed/results/model_coefficients.csv)
 - [EGARCH optimizer comparison](fixed/results/egarch_optimization.csv)
-- [Machine-learning overlay](ML_OVERLAY.md)
+- [Machine-learning overlay](ml-overlay.md)
+- [ML overlay visual report](fixed/overlay/index.html)

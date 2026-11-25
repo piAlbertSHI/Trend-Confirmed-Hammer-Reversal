@@ -2,7 +2,7 @@
 
 tail_tests <- read.csv("strategy/fixed/results/ml_overlay_model_tail_tests.csv",
                        stringsAsFactors = FALSE)
-transfer <- read.csv("ml/results/tchr_integration/final/overlay_stability_audit.csv",
+transfer <- read.csv("ml/results/overlay_stability_audit.csv",
                      stringsAsFactors = FALSE)
 required_models <- c("Random walk", "AR(1)", "GARCH-M", "EGARCH")
 model_rows <- tail_tests[tail_tests$model %in% required_models, , drop = FALSE]
@@ -46,10 +46,10 @@ summary <- data.frame(
   overlay_max_drawdown = transfer$overlay_max_drawdown[1L],
   stringsAsFactors = FALSE
 )
-dir.create("ml/results/tchr_integration/final", showWarnings = FALSE, recursive = TRUE)
-write.csv(checks, "ml/results/tchr_integration/final/unified_closure_checks.csv", row.names = FALSE)
-write.csv(summary, "ml/results/tchr_integration/final/unified_closure_summary.csv", row.names = FALSE)
-write.csv(model_rows, "ml/results/tchr_integration/final/unified_bootstrap_tail_tests.csv", row.names = FALSE)
+dir.create("ml/results", showWarnings = FALSE, recursive = TRUE)
+write.csv(checks, "ml/results/unified_closure_checks.csv", row.names = FALSE)
+write.csv(summary, "ml/results/unified_closure_summary.csv", row.names = FALSE)
+write.csv(model_rows, "ml/results/unified_bootstrap_tail_tests.csv", row.names = FALSE)
 print(checks)
 print(summary)
 print(matched[, c("model", "observed", "p", "q025", "median", "q975")])

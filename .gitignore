@@ -3,4 +3,3 @@
 .Rproj.user/
 Rplots.pdf
 *.tmp
-ml/results/**/*.rds

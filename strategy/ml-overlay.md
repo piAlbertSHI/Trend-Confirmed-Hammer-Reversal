@@ -10,7 +10,7 @@ The transfer audit contains 36 TCHR entry events across seven test folds. Actual
 
 On the covered portfolio interval, net compound return increases from 9.34% to 34.82%, maximum drawdown improves from −43.25% to −29.57%, and Sharpe ratio increases from 0.119 to 0.257.
 
-The five-session diagnostic target remains in the fold tables. The integration gate uses realized TCHR trade returns because the base strategy can hold a position for multiple sessions.
+The overlay ranks TCHR entries with the same trade ledger used by the base strategy.
 
 ## Unified Bootstrap closure
 
@@ -25,8 +25,8 @@ Rscript --vanilla strategy/run-ml-bootstrap.R --paths=500
 Rscript --vanilla strategy/audit-ml-bootstrap.R
 ~~~
 
-Key outputs are [overlay fold metrics](fixed/results/tchr_ml_overlay_folds.csv), [overlay portfolio comparison](fixed/results/tchr_ml_overlay_portfolio.csv), and [stability audit](../ml/results/tchr_integration/final/overlay_stability_audit.csv).
+Key outputs are [overlay fold metrics](fixed/results/ml_overlay_folds.csv), [overlay portfolio comparison](fixed/results/ml_overlay_portfolio.csv), and [stability audit](../ml/results/overlay_stability_audit.csv).
 
-The unified closure is recorded in [the Bootstrap tail tests](fixed/results/ml_overlay_model_tail_tests.csv), [the closure checks](../ml/results/tchr_integration/final/unified_closure_checks.csv), and [the closure summary](../ml/results/tchr_integration/final/unified_closure_summary.csv).
+The unified closure is recorded in [the Bootstrap tail tests](fixed/results/ml_overlay_model_tail_tests.csv), [the closure checks](../ml/results/unified_closure_checks.csv), and [the closure summary](../ml/results/unified_closure_summary.csv).
 
-The local visual preview is [overlay-demo/index.html](fixed/overlay-demo/index.html). Its figures are regenerated with `Rscript --vanilla strategy/make-ml-overlay-demo.R`.
+The visual report is [fixed/overlay/index.html](fixed/overlay/index.html). Its figures are regenerated with `Rscript --vanilla strategy/make-overlay-report.R`.

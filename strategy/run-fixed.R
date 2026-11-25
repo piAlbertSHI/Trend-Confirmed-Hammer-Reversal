@@ -8,7 +8,7 @@ if (length(phase) != 1L || !phase %in% c("all", "analysis", "report", "verify"))
   stop("Usage: Rscript strategy/run-fixed.R [all|analysis|report|verify]")
 }
 pkgs <- c("TTR", "Matrix", "digest", "jsonlite", "rugarch")
-if (phase %in% c("all", "report")) pkgs <- c(pkgs, "ggplot2", "scales", "svglite", "ragg", "htmltools", "base64enc")
+if (phase %in% c("all", "report")) pkgs <- c(pkgs, "ggplot2", "scales", "ragg", "htmltools")
 missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1L), quietly = TRUE)]
 if (length(missing)) stop("Install packages: ", paste(missing, collapse = ", "))
 
@@ -70,14 +70,13 @@ if (phase %in% c("all", "report")) {
     stopifnot(l10n_info()[["UTF-8"]])
   }
   source("R/figures.R", encoding = "UTF-8")
-  source("report/render.R", encoding = "UTF-8")
   source("strategy/fixed/present.R", encoding = "UTF-8")
   make_fixed_figures(history, models)
   make_fixed_report(history, models)
 }
 if (phase == "verify") {
-  stopifnot(length(list.files("strategy/fixed/figures", pattern = "[.]svg$")) == 5L,
-            file.exists("strategy/report.html"), file.info("strategy/report.html")$size > 100000)
+  stopifnot(length(list.files("strategy/fixed/figures", pattern = "[.]png$")) == 5L,
+            file.exists("strategy/report.html"), file.info("strategy/report.html")$size > 1000)
 }
 cat(jsonlite::toJSON(list(sample = models$span,
                          performance = fee_result[c("rule", "trades", "net", "benchmark_net", "drawdown")],

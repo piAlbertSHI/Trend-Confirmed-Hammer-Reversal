@@ -24,7 +24,7 @@ source("ml/event_models.R", encoding = "UTF-8")
 source("ml/event_regression.R", encoding = "UTF-8")
 source("ml/candidate_events.R", encoding = "UTF-8")
 source("ml/candidate_regression.R", encoding = "UTF-8")
-source("ml/candidate_policy_nogate.R", encoding = "UTF-8")
+source("ml/candidate_policy.R", encoding = "UTF-8")
 source("ml/daily_transfer.R", encoding = "UTF-8")
 source("strategy/ml_overlay.R", encoding = "UTF-8")
 
@@ -40,23 +40,23 @@ overlay <- run_tchr_ml_overlay(
   base_state = fixed_positions(fixed$bars, fixed$primary, followup_rule())[["TCHR"]],
   fixed_rows = fixed$rows,
   fee_bps = trial_fee,
-  weighted_models_path = "ml/results/tchr_integration/final/frozen_overlay_bundle.rds",
-  selection_path = "strategy/fixed/results/tchr_ml_overlay_thresholds.csv"
+  weighted_models_path = "ml/results/frozen_overlay_bundle.rds",
+  selection_path = "strategy/fixed/results/ml_overlay_thresholds.csv"
 )
 
 result_dir <- "strategy/fixed/results"
 dir.create(result_dir, showWarnings = FALSE, recursive = TRUE)
-write.csv(overlay$fold_metrics, file.path(result_dir, "tchr_ml_overlay_folds.csv"), row.names = FALSE)
-write.csv(overlay$predictions, file.path(result_dir, "tchr_ml_overlay_predictions.csv"), row.names = FALSE)
-write.csv(overlay$thresholds, file.path(result_dir, "tchr_ml_overlay_thresholds.csv"), row.names = FALSE)
-write.csv(overlay$portfolio_summary, file.path(result_dir, "tchr_ml_overlay_portfolio.csv"), row.names = FALSE)
-write.csv(overlay$trades, file.path(result_dir, "tchr_base_trades_for_overlay.csv"), row.names = FALSE)
+write.csv(overlay$fold_metrics, file.path(result_dir, "ml_overlay_folds.csv"), row.names = FALSE)
+write.csv(overlay$predictions, file.path(result_dir, "ml_overlay_predictions.csv"), row.names = FALSE)
+write.csv(overlay$thresholds, file.path(result_dir, "ml_overlay_thresholds.csv"), row.names = FALSE)
+write.csv(overlay$portfolio_summary, file.path(result_dir, "ml_overlay_portfolio.csv"), row.names = FALSE)
+write.csv(overlay$trades, file.path(result_dir, "ml_overlay_base_trades.csv"), row.names = FALSE)
 write.csv(data.frame(
   date = fixed$bars$Date[fixed$rows],
   tchr_position = overlay$base_state[fixed$rows],
   ml_overlay_position = overlay$filtered_state[fixed$rows],
   stringsAsFactors = FALSE
-), file.path(result_dir, "tchr_ml_overlay_daily.csv"), row.names = FALSE)
-saveRDS(overlay, file.path(result_dir, "tchr_ml_overlay.rds"), version = 3L)
+), file.path(result_dir, "ml_overlay_daily.csv"), row.names = FALSE)
+saveRDS(overlay, file.path(result_dir, "ml_overlay.rds"), version = 3L)
 print(overlay$fold_metrics)
 print(overlay$portfolio_summary)

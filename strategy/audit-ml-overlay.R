@@ -3,9 +3,9 @@ source("ml/metrics.R", encoding = "UTF-8")
 source("ml/event_regression.R", encoding = "UTF-8")
 
 result_dir <- "strategy/fixed/results"
-folds <- read.csv(file.path(result_dir, "tchr_ml_overlay_folds.csv"), stringsAsFactors = FALSE)
-predictions <- read.csv(file.path(result_dir, "tchr_ml_overlay_predictions.csv"), stringsAsFactors = FALSE)
-portfolio <- read.csv(file.path(result_dir, "tchr_ml_overlay_portfolio.csv"), stringsAsFactors = FALSE)
+folds <- read.csv(file.path(result_dir, "ml_overlay_folds.csv"), stringsAsFactors = FALSE)
+predictions <- read.csv(file.path(result_dir, "ml_overlay_predictions.csv"), stringsAsFactors = FALSE)
+portfolio <- read.csv(file.path(result_dir, "ml_overlay_portfolio.csv"), stringsAsFactors = FALSE)
 trade_uplift <- folds$uplift_trade_net_bp
 ci <- bootstrap_mean_ci(trade_uplift, seed = 20250530L)
 
@@ -67,8 +67,8 @@ audit <- data.frame(
   overlay_sharpe = overlay$sharpe[1L],
   stringsAsFactors = FALSE
 )
-dir.create("ml/results/tchr_integration/final", showWarnings = FALSE, recursive = TRUE)
-write.csv(checks, "ml/results/tchr_integration/final/overlay_stability_checks.csv", row.names = FALSE)
-write.csv(audit, "ml/results/tchr_integration/final/overlay_stability_audit.csv", row.names = FALSE)
+dir.create("ml/results", showWarnings = FALSE, recursive = TRUE)
+write.csv(checks, "ml/results/overlay_stability_checks.csv", row.names = FALSE)
+write.csv(audit, "ml/results/overlay_stability_audit.csv", row.names = FALSE)
 print(folds); print(checks); print(audit)
 if (!isTRUE(audit$stable_gain)) stop("TCHR overlay stability gate failed.")

@@ -40,8 +40,8 @@ source("strategy/fixed/ml_randomness.R", encoding = "UTF-8")
 
 history <- readRDS("strategy/fixed/results/historical_study.rds")$history
 overlay_context <- list(
-  saved = readRDS("ml/results/tchr_integration/final/frozen_overlay_bundle.rds"),
-  thresholds = read.csv("strategy/fixed/results/tchr_ml_overlay_thresholds.csv",
+  saved = readRDS("ml/results/frozen_overlay_bundle.rds"),
+  thresholds = read.csv("strategy/fixed/results/ml_overlay_thresholds.csv",
                         stringsAsFactors = FALSE),
   volume = history$setup$bars$Volume,
   run_id = "5d__correlation_pruned__hl_1000"
